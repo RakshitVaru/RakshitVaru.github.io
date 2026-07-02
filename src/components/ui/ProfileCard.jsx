@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useCallback, useMemo } from 'react';
 import './ProfileCard.css';
 
-const DEFAULT_INNER_GRADIENT = 'linear-gradient(145deg, rgba(55,212,149,0.12) 0%, rgba(10,13,15,0.98) 100%)';
+const DEFAULT_INNER_GRADIENT = 'none';
 
 const ANIMATION_CONFIG = {
   INITIAL_DURATION: 1200,

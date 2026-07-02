@@ -18,27 +18,25 @@ interface NavBarProps {
 export function NavBar({ items, className, endSlot }: NavBarProps) {
   const [activeTab, setActiveTab] = useState(items[0].name)
 
-  // Track active section via IntersectionObserver
+  // Track active section via scroll position — works for sections of any height
   useEffect(() => {
-    const sections = items.map(item => ({
+    const sectionEls = items.map(item => ({
       name: item.name,
       el: document.querySelector(item.url) as HTMLElement | null,
     }))
 
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const section = sections.find(s => s.el === entry.target)
-            if (section) setActiveTab(section.name)
-          }
-        })
-      },
-      { threshold: 0.4 }
-    )
+    const onScroll = () => {
+      const trigger = window.scrollY + window.innerHeight * 0.25
+      let active = sectionEls[0].name
+      for (const { name, el } of sectionEls) {
+        if (el && el.offsetTop <= trigger) active = name
+      }
+      setActiveTab(active)
+    }
 
-    sections.forEach(s => { if (s.el) observer.observe(s.el) })
-    return () => observer.disconnect()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
   }, [items])
 
   return (
