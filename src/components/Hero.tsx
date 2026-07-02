@@ -69,7 +69,7 @@ export default function Hero() {
           {/* Headline */}
           <motion.h1
             variants={STAGGER.item}
-            className="text-5xl md:text-6xl lg:text-[4.5rem] font-bold leading-[1.05] tracking-tight"
+            className="text-[2rem] leading-[1.1] sm:text-5xl sm:leading-[1.05] md:text-6xl lg:text-[4.5rem] font-bold tracking-tight"
             style={{ fontFamily: "'Bricolage Grotesque', sans-serif", color: 'var(--text)' }}
           >
             I ship pipelines.
@@ -153,7 +153,7 @@ export default function Hero() {
           className="flex items-center justify-center"
         >
           <ProfileCard
-            avatarUrl=""
+            avatarUrl="/portrait.png"
             miniAvatarUrl="/avatar.jpg"
             name="Rakshit Varu"
             title="Lead Data Engineer"
@@ -165,7 +165,7 @@ export default function Hero() {
             enableMobileTilt={false}
             behindGlowEnabled={true}
             behindGlowColor="rgba(55, 212, 149, 0.45)"
-            innerGradient="linear-gradient(145deg, rgba(55,212,149,0.1) 0%, rgba(10,13,15,0.98) 100%)"
+            innerGradient="none"
             onContactClick={() => { window.open('https://www.linkedin.com/in/rakshitvaru/', '_blank', 'noopener,noreferrer'); }}
           />
         </motion.div>

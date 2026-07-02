@@ -55,7 +55,7 @@
     calc((var(--pointer-from-top) * 20px) - 6px) 20px -5px;
   transition: transform 1s ease;
   transform: translateZ(0) rotateX(0deg) rotateY(0deg);
-  background: rgba(0, 0, 0, 0.9);
+  background: #0a0d0f;
   backface-visibility: hidden;
   overflow: hidden;
 }
@@ -86,7 +86,7 @@
   inset: 0;
   position: absolute;
   background-image: var(--inner-gradient);
-  background-color: rgba(0, 0, 0, 0.9);
+  background-color: transparent;
   transform: none;
 }
 
@@ -108,6 +108,7 @@
   overflow: visible;
   transform: translateZ(2);
   backface-visibility: hidden;
+  z-index: 1;
 }
 
 .pc-avatar-content .avatar {

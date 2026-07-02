@@ -167,15 +167,69 @@ export default function Work() {
         </motion.div>
 
         {/* Cards + detail */}
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-20 items-start">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start">
 
-          {/* Stacked DisplayCards */}
+          {/* Mobile: tap list (hidden on lg+) */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="lg:hidden w-full"
+          >
+            <p
+              className="text-xs tracking-widest uppercase mb-4"
+              style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", color: 'var(--text3)' }}
+            >
+              Tap a project
+            </p>
+            <div className="flex flex-col gap-2">
+              {PROJECTS.map((p, idx) => (
+                <button
+                  key={p.id}
+                  onClick={() => setSelected(idx)}
+                  className="flex items-center gap-3 w-full text-left rounded-xl px-4 py-3 border transition-all duration-200"
+                  style={{
+                    background: selected === idx ? 'var(--bg-card)' : 'transparent',
+                    borderColor: selected === idx ? 'rgba(55,212,149,.55)' : 'var(--border)',
+                    outline: selected === idx ? '1px solid rgba(55,212,149,.15)' : 'none',
+                  }}
+                >
+                  <span
+                    className="w-6 h-6 rounded-md flex items-center justify-center shrink-0"
+                    style={{
+                      background: 'color-mix(in srgb, var(--accent) 10%, transparent)',
+                      border: '1px solid color-mix(in srgb, var(--accent) 20%, transparent)',
+                    }}
+                  >
+                    {p.icon}
+                  </span>
+                  <span className="flex flex-col min-w-0">
+                    <span
+                      className="text-[11px] tracking-widest uppercase"
+                      style={{ fontFamily: "'JetBrains Mono', monospace", color: 'var(--text3)' }}
+                    >
+                      {p.id} · {p.tag}
+                    </span>
+                    <span
+                      className="text-sm font-medium truncate"
+                      style={{ color: selected === idx ? 'var(--accent)' : 'var(--text)' }}
+                    >
+                      {p.title}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Desktop: Stacked DisplayCards (hidden on mobile) */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="shrink-0 w-[33rem] pb-24"
+            className="hidden lg:block shrink-0 w-[33rem] pb-24"
           >
             <p
               className="text-xs tracking-widest uppercase mb-8"
