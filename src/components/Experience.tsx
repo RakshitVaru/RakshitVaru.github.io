@@ -9,6 +9,7 @@ const roles = [
     bullets: [
       <>Consolidating <b>ETL, OTIS, and CORE</b> into a single unified pipeline on Spark, DBT, OpenShift, and PostgreSQL, cutting end-to-end processing from <b>2–3 hours to under 30 minutes</b> (4 hours to under 1 hour for the most data-intensive sources).</>,
       <>Designed a <b>multi-agent validation workflow</b> covering <b>50+ source systems</b> and <b>500+ interconnected DBT models</b>, automatically surfacing schema and logic gaps before production promotion.</>,
+      <>Built <b>AI-assisted onboarding skills</b> that analyze BAU code and mapping docs to auto-generate <b>DBT models/macros and Oracle/PostgreSQL scripts</b>, cutting onboarding time from <b>2 weeks to 4 days</b> and enabling <b>4+ source systems onboarded in a single week</b>.</>,
       <>Built a custom <b>MCP server</b> exposing scoped tools to the agents, with a <b>RAG knowledge base</b> grounding each check in project documentation rather than model inference.</>,
       <>Own architecture decisions for the unified pipeline and guide engineers on delivery and production readiness.</>,
     ],

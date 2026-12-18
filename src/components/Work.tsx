@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Database, Bot, BarChart3, FileText, Shield, TrendingUp } from "lucide-react";
+import { ArrowUpRight, Database, Bot, BarChart3, FileText, Shield, TrendingUp, Rocket } from "lucide-react";
 import DisplayCards from "@/components/ui/display-cards";
 import type { DisplayCardProps } from "@/components/ui/display-cards";
 
@@ -30,6 +30,16 @@ const PROJECTS: Project[] = [
   {
     id: "02",
     tag: "Production · RBC",
+    title: "AI-assisted source onboarding",
+    short: "2 weeks of onboarding cut to 4 days",
+    description:
+      "A set of AI skills, backed by a dedicated MCP server, that analyze a new source system's BAU code and standard mapping documents and auto-generate the DBT models/macros plus Oracle and PostgreSQL onboarding scripts - including unit tests - needed to bring it online. Cut onboarding time per source from 2 weeks to 4 days, enabling 4+ source systems onboarded in a single week.",
+    chips: ["MCP", "DBT", "Oracle", "PostgreSQL", "Automation"],
+    icon: <Rocket size={15} style={{ color: 'var(--accent)' }} />,
+  },
+  {
+    id: "03",
+    tag: "Production · RBC",
     title: "ETL-OTIS-CORE consolidation",
     short: "Three legacy pipelines merged into one",
     description:
@@ -38,7 +48,7 @@ const PROJECTS: Project[] = [
     icon: <Database size={15} style={{ color: 'var(--accent)' }} />,
   },
   {
-    id: "03",
+    id: "04",
     tag: "Open source",
     title: "RetailInsights",
     short: "Full-stack analytics platform",
@@ -50,7 +60,7 @@ const PROJECTS: Project[] = [
     icon: <BarChart3 size={15} style={{ color: 'var(--accent)' }} />,
   },
   {
-    id: "04",
+    id: "05",
     tag: "Published research",
     title: "ARMatrix",
     short: "Market-basket analysis, visualized",
@@ -62,7 +72,7 @@ const PROJECTS: Project[] = [
     icon: <FileText size={15} style={{ color: 'var(--accent)' }} />,
   },
   {
-    id: "05",
+    id: "06",
     tag: "Open source",
     title: "RiskETL Pipeline",
     short: "Config-driven ETL with data quality gates",
@@ -74,7 +84,7 @@ const PROJECTS: Project[] = [
     icon: <Shield size={15} style={{ color: 'var(--accent)' }} />,
   },
   {
-    id: "06",
+    id: "07",
     tag: "Open source",
     title: "VideoGame Analytics",
     short: "Snowflake-native analytics for gaming data",
@@ -94,10 +104,11 @@ const OVERLAY = "before:absolute before:w-full before:h-full before:rounded-xl b
 const STACK_CLASSES = [
   `[grid-area:stack] z-[1] hover:-translate-y-10 ${OVERLAY}`,
   `[grid-area:stack] z-[2] translate-x-8 translate-y-4 hover:-translate-y-8 ${OVERLAY}`,
-  `[grid-area:stack] z-[3] translate-x-16 translate-y-8 hover:-translate-y-4 ${OVERLAY}`,
-  `[grid-area:stack] z-[4] translate-x-24 translate-y-12 hover:-translate-y-2 ${OVERLAY}`,
-  `[grid-area:stack] z-[5] translate-x-32 translate-y-16 hover:-translate-y-1 ${OVERLAY}`,
-  `[grid-area:stack] z-[6] translate-x-40 translate-y-20 hover:translate-y-[68px] ${OVERLAY}`,
+  `[grid-area:stack] z-[3] translate-x-16 translate-y-8 hover:-translate-y-6 ${OVERLAY}`,
+  `[grid-area:stack] z-[4] translate-x-24 translate-y-12 hover:-translate-y-4 ${OVERLAY}`,
+  `[grid-area:stack] z-[5] translate-x-32 translate-y-16 hover:-translate-y-2 ${OVERLAY}`,
+  `[grid-area:stack] z-[6] translate-x-40 translate-y-20 hover:-translate-y-1 ${OVERLAY}`,
+  `[grid-area:stack] z-[7] translate-x-48 translate-y-24 hover:translate-y-[80px] ${OVERLAY}`,
 ];
 
 // Selected card: lifts 16px up from its fan slot to expose header, no z override
@@ -107,11 +118,12 @@ const SELECTED_AT_STACK = [
   `[grid-area:stack] z-[3] translate-x-16 translate-y-4 border-[rgba(55,212,149,.65)] ring-1 ring-[rgba(55,212,149,.2)] bg-[#0e1315] grayscale-0`,
   `[grid-area:stack] z-[4] translate-x-24 translate-y-8 border-[rgba(55,212,149,.65)] ring-1 ring-[rgba(55,212,149,.2)] bg-[#0e1315] grayscale-0`,
   `[grid-area:stack] z-[5] translate-x-32 translate-y-12 border-[rgba(55,212,149,.65)] ring-1 ring-[rgba(55,212,149,.2)] bg-[#0e1315] grayscale-0`,
-  `[grid-area:stack] z-[6] translate-x-40 translate-y-[68px] border-[rgba(55,212,149,.65)] ring-1 ring-[rgba(55,212,149,.2)] bg-[#0e1315] grayscale-0`,
+  `[grid-area:stack] z-[6] translate-x-40 translate-y-16 border-[rgba(55,212,149,.65)] ring-1 ring-[rgba(55,212,149,.2)] bg-[#0e1315] grayscale-0`,
+  `[grid-area:stack] z-[7] translate-x-48 translate-y-[80px] border-[rgba(55,212,149,.65)] ring-1 ring-[rgba(55,212,149,.2)] bg-[#0e1315] grayscale-0`,
 ];
 
 // Fixed order: back → front. projectIdx 0 (Multi-agent) always at front slot.
-const FIXED_ORDER = [5, 4, 3, 2, 1, 0];
+const FIXED_ORDER = [6, 5, 4, 3, 2, 1, 0];
 
 export default function Work() {
   const [selected, setSelected] = useState<number>(0);
